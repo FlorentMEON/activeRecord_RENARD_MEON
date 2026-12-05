@@ -6,3 +6,4 @@ mvnw.cmd
 *.class
 pom.xml
 *.ini
+*iml
