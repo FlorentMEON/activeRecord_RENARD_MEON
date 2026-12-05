@@ -1,8 +1,9 @@
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 
 import java.sql.*;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TestDBConnection {
 
@@ -10,7 +11,7 @@ public class TestDBConnection {
      * Test d'
      * Cas : l
      */
-    @Test
+    @org.testng.annotations.Test
     public void testDuplication() throws SQLException, ClassNotFoundException {
         Connection i = DBConnection.getConnection();
         Connection i2 = DBConnection.getConnection();

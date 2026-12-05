@@ -149,4 +149,12 @@ public class Film{
         
         return films;
     }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getTitre() {
+        return titre;
+    }
 }
