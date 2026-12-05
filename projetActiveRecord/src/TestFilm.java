@@ -7,6 +7,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -18,34 +19,32 @@ public class TestFilm {
 
     @BeforeEach
     public void creerDonnees() throws SQLException, ClassNotFoundException {
+        Personne.createTable();
+        Film.createTable();
 
-        realisateur = new Personne("Dupont", "Jean");
-        realisateur.save();
+        Personne dupont = new Personne("Dupont", "Jean");
+        dupont.save();
+        Personne martin = new Personne("Martin", "Marie");
+        martin.save();
+        Personne jean = new Personne("jean", "Martin");
+        jean.save();
 
+        Film voyageDupont = new Film("Le Voyage de Dupont", dupont);
+        voyageDupont.save();
+        new Film("La Maison de Martin", martin).save();
+        new Film("Le Voyage de jean", jean).save();
 
-        titreFilm = "Titre test";
-        Connection connect = DBConnection.getConnection();
-        PreparedStatement prep = connect.prepareStatement(
-                "INSERT INTO Film (titre, id_rea) VALUES (?,?);",
-                Statement.RETURN_GENERATED_KEYS);
-        prep.setString(1, titreFilm);
-        prep.setInt(2, realisateur.getId());
-        prep.executeUpdate();
-
-        ResultSet rs = prep.getGeneratedKeys();
-        rs.next();
-        idFilm = rs.getInt(1);
+        // Attributs utilisés par les tests
+        realisateur = dupont;
+        idFilm = voyageDupont.getId();
+        titreFilm = voyageDupont.getTitre();
     }
 
     @AfterEach
     public void supprimerDonnees() throws SQLException, ClassNotFoundException {
-        // on supprime d'abord le film, puis le réalisateur qu'il référence
-        Connection connect = DBConnection.getConnection();
-        PreparedStatement prep = connect.prepareStatement("DELETE FROM Film WHERE id=?;");
-        prep.setInt(1, idFilm);
-        prep.execute();
 
-        realisateur.delete();
+        Film.deleteTable();
+        Personne.deleteTable();
     }
 
     @Test
@@ -82,4 +81,37 @@ public class TestFilm {
         assertNotNull(resultat);
         assertEquals(realisateur.getId(), resultat.getId());
     }
+    @Test
+    public void testFindByRealisateurRetourneSesFilms() throws SQLException, ClassNotFoundException {
+        Personne realisateur = Personne.findById(1); // un réalisateur présent dans la base
+        ArrayList<Film> films = Film.findByRealisateur(realisateur);
+
+        for (Film f : films) {
+            assertEquals(realisateur.getId(), f.getRealisateur().getId());
+        }
+    }
+    @Test
+    public void testFindByRealisateurSansFilm() throws SQLException, ClassNotFoundException {
+        Personne personne = new Personne("Dupont", "Jean");
+        personne.save(); // nouvelle personne, aucun film
+
+        ArrayList<Film> films = Film.findByRealisateur(personne);
+
+        assertTrue(films.isEmpty());
+    }
+    @Test
+    public void testSaveFilmRealisateurmoinun() throws ClassNotFoundException,SQLException {
+        Personne personne= new Personne("Dupont", "Jean");
+        Film f = new Film("Le Voyage de Dupont", personne);
+        boolean exceptionLevee = false;
+
+        try {
+            f.save();
+        } catch (RealisateurAbsentException e) {
+            exceptionLevee = true;
+        }
+
+        assertTrue(exceptionLevee);
+    }
+
 }

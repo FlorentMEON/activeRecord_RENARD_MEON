@@ -125,7 +125,7 @@ public class Film{
         prep1.execute();
     }
     
-    public ArrayList<Film> findByRealisateur(Personne p) throws SQLException, ClassNotFoundException{
+    public static ArrayList<Film> findByRealisateur(Personne p) throws SQLException, ClassNotFoundException{
         Connection connect = DBConnection.getConnection();
         int id_real = p.getId();
         
