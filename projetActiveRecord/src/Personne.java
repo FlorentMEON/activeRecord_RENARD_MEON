@@ -105,6 +105,58 @@ public class Personne{
         stmt.executeUpdate(drop);
     }
     
+    public void delete() throws SQLException, ClassNotFoundException{
+        Connection connect = DBConnection.getConnection();
+        
+        String SQLPrep = "DELETE FROM Personne WHERE id=?;";
+        PreparedStatement prep1 = connect.prepareStatement(SQLPrep);
+        prep1.setInt(1, this.id);
+        prep1.execute();
+        
+        this.id = -1;
+    }
+    
+    public void save() throws SQLException, ClassNotFoundException{
+        if (this.id == -1){
+            this.saveNew();
+        } else {
+            this.update();
+        }
+    }
+    
+    private void saveNew() throws SQLException, ClassNotFoundException{
+        Connection connect = DBConnection.getConnection();
+        
+        String SQLPrep = "INSERT INTO Personne (nom, prenom) VALUES (?,?);";
+        //l'option RETURN_GENERATED_KEYS permet de récupérer l'id auto increment
+        PreparedStatement prep = connect.prepareStatement(SQLPrep,
+                Statement.RETURN_GENERATED_KEYS);
+        prep.setString(1, this.nom);
+        prep.setString(2, this.prenom);
+        prep.executeUpdate();
+        
+        // recuperation de la derniere ligne ajoutée (auto increment)
+        // recupere le nouvel id
+        int autoInc = -1;
+        ResultSet rs = prep.getGeneratedKeys();
+        if (rs.next()) {
+            autoInc = rs.getInt(1);
+        }
+        this.id = autoInc;
+    }
+    
+    private void update() throws SQLException, ClassNotFoundException{
+        Connection connect = DBConnection.getConnection();
+        
+        String SQLprep = "update Personne set nom=?, prenom=? where id=?;";
+        PreparedStatement prep1 = connect.prepareStatement(SQLprep);
+        
+        prep1.setString(1, this.nom);
+        prep1.setString(2, this.prenom);
+        prep1.setInt(3, this.id);
+        prep1.execute();
+    }
+    
     public void setId(int id){
         this.id = id;
     }
