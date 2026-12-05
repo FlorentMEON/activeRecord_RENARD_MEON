@@ -1,3 +1,5 @@
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
@@ -10,7 +12,24 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class TestPersonne {
 
+    @BeforeEach
+    public void creerTable() throws SQLException, ClassNotFoundException {
+        // création de la table
+        Personne.createTable();
 
+
+        new Personne("Dupont", "Jean").save();
+        new Personne("Martin", "Marie").save();
+        new Personne("Durand", "Pierre").save();
+        new Personne("Martin", "Paul").save();
+        new Personne("Bernard", "Sophie").save();
+    }
+
+    @AfterEach
+    public void supprimerTable() throws SQLException, ClassNotFoundException {
+        // suppression de toute la table
+        Personne.deleteTable();
+    }
 
     private int compterTuples(String nom) throws SQLException, ClassNotFoundException {
         Connection connect = DBConnection.getConnection();
