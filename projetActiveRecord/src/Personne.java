@@ -105,6 +105,18 @@ public class Personne{
         stmt.executeUpdate(drop);
     }
     
+    public void delete() throws SQLException, ClassNotFoundException{
+        Connection connect = DBConnection.getConnection();
+        
+        String SQLPrep = "DELETE FROM Personne WHERE id=?;";
+        PreparedStatement prep1 = connect.prepareStatement(SQLPrep);
+        prep1.setInt(1, this.id);
+        prep1.execute();
+        
+        this.id = -1;
+    }
+    
+    
     public void setId(int id){
         this.id = id;
     }
