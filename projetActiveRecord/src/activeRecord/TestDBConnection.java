@@ -1,6 +1,5 @@
 package activeRecord;
 
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import java.sql.*;
@@ -13,8 +12,8 @@ public class TestDBConnection {
      * Test d'
      * Cas : l
      */
-    @org.testng.annotations.Test
-    public void testDuplication() throws SQLException, ClassNotFoundException {
+    @Test
+    public void testDuplication() throws SQLException{
         Connection i = DBConnection.getConnection();
         Connection i2 = DBConnection.getConnection();
         boolean c = i==i2;
@@ -22,7 +21,7 @@ public class TestDBConnection {
         assertEquals(c,true );
     }
     @Test
-    public void testChangementBD() throws SQLException, ClassNotFoundException {
+    public void testChangementBD() throws SQLException{
         String nom=null;
         Connection i = DBConnection.getConnection();
         DBConnection.setNomDB("test");

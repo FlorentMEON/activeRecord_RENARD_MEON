@@ -20,7 +20,7 @@ public class TestFilm {
     private String titreFilm;
 
     @BeforeEach
-    public void creerDonnees() throws SQLException, ClassNotFoundException {
+    public void creerDonnees() throws SQLException{
         Personne.createTable();
         Film.createTable();
 
@@ -43,14 +43,14 @@ public class TestFilm {
     }
 
     @AfterEach
-    public void supprimerDonnees() throws SQLException, ClassNotFoundException {
+    public void supprimerDonnees() throws SQLException{
 
         Film.deleteTable();
         Personne.deleteTable();
     }
 
     @Test
-    public void testTrouverParId() throws SQLException, ClassNotFoundException {
+    public void testTrouverParId() throws SQLException{
         Film f = Film.findById(idFilm);
 
         assertNotNull(f);
@@ -59,12 +59,12 @@ public class TestFilm {
     }
 
     @Test
-    public void testTrouverParIdInexistant() throws SQLException, ClassNotFoundException {
+    public void testTrouverParIdInexistant() throws SQLException{
         assertNull(Film.findById(-1));
     }
 
     @Test
-    public void testGetRealisateur() throws SQLException, ClassNotFoundException {
+    public void testGetRealisateur() throws SQLException{
         Film f = Film.findById(idFilm);
         Personne resultat = f.getRealisateur();
 
@@ -75,7 +75,7 @@ public class TestFilm {
     }
 
     @Test
-    public void testGetRealisateurCorrespondALaPersonne() throws SQLException, ClassNotFoundException {
+    public void testGetRealisateurCorrespondALaPersonne() throws SQLException{
 
         Film f = new Film("t", realisateur);
         Personne resultat = f.getRealisateur();
@@ -84,7 +84,7 @@ public class TestFilm {
         assertEquals(realisateur.getId(), resultat.getId());
     }
     @Test
-    public void testFindByRealisateurRetourneSesFilms() throws SQLException, ClassNotFoundException {
+    public void testFindByRealisateurRetourneSesFilms() throws SQLException{
         Personne realisateur = Personne.findById(1); // un réalisateur présent dans la base
         ArrayList<Film> films = Film.findByRealisateur(realisateur);
 
@@ -93,7 +93,7 @@ public class TestFilm {
         }
     }
     @Test
-    public void testFindByRealisateurSansFilm() throws SQLException, ClassNotFoundException {
+    public void testFindByRealisateurSansFilm() throws SQLException{
         Personne personne = new Personne("Dupont", "Jean");
         personne.save(); // nouvelle personne, aucun film
 
@@ -102,7 +102,7 @@ public class TestFilm {
         assertTrue(films.isEmpty());
     }
     @Test
-    public void testSaveFilmRealisateurmoinun() throws ClassNotFoundException,SQLException {
+    public void testSaveFilmRealisateurmoinun() throws SQLException {
         Personne personne= new Personne("Dupont", "Jean");
         Film f = new Film("Le Voyage de Dupont", personne);
         boolean exceptionLevee = false;

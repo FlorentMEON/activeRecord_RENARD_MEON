@@ -19,9 +19,15 @@ public class DBConnection{
     
     private static Connection connect;
     
-    private DBConnection() throws ClassNotFoundException, SQLException{
+    private DBConnection() throws SQLException{
         // chargement du driver jdbc
-        Class.forName("com.mysql.cj.jdbc.Driver");
+        try{
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            System.out.println("*** ERREUR lors du chargement du driver ***");
+            e.printStackTrace();
+            throw new RuntimeException();
+        }
         
         // creation de la connection
         Properties connectionProps = new Properties();
@@ -34,7 +40,7 @@ public class DBConnection{
         //Connection connect = DriverManager.getConnection("jdbc:mysql://db4free.net/testpersonne","scruzlara", "root2014");
     }
     
-    public static Connection getConnection() throws SQLException, ClassNotFoundException{
+    public static Connection getConnection() throws SQLException{
         if (connect == null)
             new DBConnection();
         return connect;

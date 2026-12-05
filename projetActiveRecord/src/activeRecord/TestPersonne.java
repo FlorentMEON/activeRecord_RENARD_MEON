@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestPersonne {
 
     @BeforeEach
-    public void creerTable() throws SQLException, ClassNotFoundException {
+    public void creerTable() throws SQLException{
         // création de la table
         Personne.createTable();
 
@@ -28,12 +28,12 @@ public class TestPersonne {
     }
 
     @AfterEach
-    public void supprimerTable() throws SQLException, ClassNotFoundException {
+    public void supprimerTable() throws SQLException{
         // suppression de toute la table
         Personne.deleteTable();
     }
 
-    private int compterTuples(String nom) throws SQLException, ClassNotFoundException {
+    private int compterTuples(String nom) throws SQLException{
         Connection connect = DBConnection.getConnection();
         PreparedStatement prep;
         if (nom == null) {
@@ -48,14 +48,14 @@ public class TestPersonne {
     }
 
     @Test
-    public void testTrouverTous() throws SQLException, ClassNotFoundException {
+    public void testTrouverTous() throws SQLException{
         ArrayList<Personne> personnes = Personne.findAll();
         assertNotNull(personnes);
         assertEquals(compterTuples(null), personnes.size());
     }
 
     @Test
-    public void testTrouverParId() throws SQLException, ClassNotFoundException {
+    public void testTrouverParId() throws SQLException{
         Personne attendue = Personne.findAll().get(0);
 
         Personne p = Personne.findById(attendue.getId());
@@ -67,12 +67,12 @@ public class TestPersonne {
     }
 
     @Test
-    public void testTrouverParIdInexistant() throws SQLException, ClassNotFoundException {
+    public void testTrouverParIdInexistant() throws SQLException{
         assertNull(Personne.findById(-1));
     }
 
     @Test
-    public void testTrouverParNom() throws SQLException, ClassNotFoundException {
+    public void testTrouverParNom() throws SQLException{
         String nom = Personne.findAll().get(0).getNom();
 
         ArrayList<Personne> personnes = Personne.findByName(nom);
@@ -84,7 +84,7 @@ public class TestPersonne {
     }
 
     @Test
-    public void testTrouverParNomInexistant() throws SQLException, ClassNotFoundException {
+    public void testTrouverParNomInexistant() throws SQLException{
         ArrayList<Personne> personnes = Personne.findByName("NomQuiNExistePas");
         assertNotNull(personnes);
         assertTrue(personnes.isEmpty());
