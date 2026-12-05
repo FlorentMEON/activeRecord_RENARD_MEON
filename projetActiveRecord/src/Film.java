@@ -1,4 +1,5 @@
 import java.sql.*;
+import java.util.ArrayList;
 
 public class Film{
     private String titre;
@@ -122,5 +123,30 @@ public class Film{
         prep1.setInt(2, this.id_real);
         prep1.setInt(3, this.id);
         prep1.execute();
+    }
+    
+    public ArrayList<Film> findByRealisateur(Personne p) throws SQLException, ClassNotFoundException{
+        Connection connect = DBConnection.getConnection();
+        int id_real = p.getId();
+        
+        String SQLPrep = "SELECT * FROM Film WHERE id_rea=?;";
+        PreparedStatement prep1 = connect.prepareStatement(SQLPrep);
+        prep1.setInt(1, id_real);
+        prep1.execute();
+        ResultSet rs = prep1.getResultSet();
+        
+        ArrayList<Film> films = new ArrayList<>();
+        
+        // s'il y a un resultat
+        while (rs.next()) {
+            String titre = rs.getString("titre");
+            int id = rs.getInt("id");
+            
+            Film f = new Film(titre, id, id_real);
+            
+            films.add(f);
+        }
+        
+        return films;
     }
 }
